@@ -1,0 +1,150 @@
+<!-- Toggle Button -->
+<div class="sidebar-toggle">
+  <p-button 
+    icon="pi pi-bars" 
+    [text]="true" 
+    [rounded]="true" 
+    severity="secondary"
+    (onClick)="toggleSidebar()">
+  </p-button>
+</div>
+
+<!-- Sidebar -->
+<p-sidebar 
+  [(visible)]="sidebarVisible" 
+  position="left" 
+  [blockScroll]="false"
+  [dismissible]="false"
+  [showCloseIcon]="false"
+  styleClass="custom-sidebar">
+  
+  <!-- Sidebar Header with User Profile -->
+  <ng-template pTemplate="header">
+    <div class="sidebar-header">
+      <div class="user-profile">
+        <p-avatar 
+          [image]="userProfile.avatar" 
+          size="xlarge" 
+          shape="circle"
+          styleClass="user-avatar">
+        </p-avatar>
+        <div class="user-info">
+          <h3 class="user-name">{{ userProfile.name }}</h3>
+          <span class="user-role">{{ userProfile.role }}</span>
+          <span class="user-email">{{ userProfile.email }}</span>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <!-- Navigation Menu -->
+  <div class="sidebar-content">
+    <nav class="sidebar-nav">
+      <ul class="menu-list">
+        @for (item of menuItems; track item.label) {
+          <li class="menu-item" [class.has-submenu]="item.items">
+            @if (item.routerLink && !item.items) {
+              <!-- Simple menu item -->
+              <a 
+                [routerLink]="item.routerLink" 
+                routerLinkActive="active"
+                class="menu-link" 
+                (click)="sidebarVisible.set(false)">
+                <span [class]="item.icon + ' menu-icon'"></span>
+                <span class="menu-text">{{ item.label }}</span>
+                @if (item.badge) {
+                  <p-badge 
+                    [value]="item.badge" 
+                    [styleClass]="item['badgeClass']">
+                  </p-badge>
+                }
+              </a>
+            } @else if (item.items) {
+              <!-- Menu item with submenu -->
+              <div class="menu-item-wrapper">
+                <a class="menu-link" (click)="toggleSubmenu($event)">
+                  <span [class]="item.icon + ' menu-icon'"></span>
+                  <span class="menu-text">{{ item.label }}</span>
+                  @if (item.badge) {
+                    <p-badge 
+                      [value]="item.badge" 
+                      [styleClass]="item['badgeClass']">
+                    </p-badge>
+                  }
+                  <span class="submenu-icon pi pi-chevron-down"></span>
+                </a>
+                <ul class="submenu-list">
+                  @for (subItem of item.items; track subItem.label) {
+                    @if (subItem.separator) {
+                      <li class="menu-separator"></li>
+                    } @else if (subItem.items) {
+                      <!-- Nested submenu -->
+                      <li class="menu-item has-submenu nested">
+                        <div class="menu-item-wrapper">
+                          <a class="menu-link submenu-link" (click)="toggleSubmenu($event)">
+                            <span [class]="subItem.icon + ' menu-icon'"></span>
+                            <span class="menu-text">{{ subItem.label }}</span>
+                            <span class="submenu-icon pi pi-chevron-right"></span>
+                          </a>
+                          <ul class="submenu-list nested-submenu">
+                            @for (nestedItem of subItem.items; track nestedItem.label) {
+                              <li class="menu-item">
+                                <a 
+                                  [routerLink]="nestedItem.routerLink" 
+                                  routerLinkActive="active"
+                                  class="menu-link submenu-link" 
+                                  (click)="sidebarVisible.set(false)">
+                                  <span [class]="nestedItem.icon + ' menu-icon'"></span>
+                                  <span class="menu-text">{{ nestedItem.label }}</span>
+                                </a>
+                              </li>
+                            }
+                          </ul>
+                        </div>
+                      </li>
+                    } @else {
+                      <!-- Regular submenu item -->
+                      <li class="menu-item">
+                        <a 
+                          [routerLink]="subItem.routerLink" 
+                          [href]="subItem.url" 
+                          [target]="subItem.target"
+                          routerLinkActive="active"
+                          class="menu-link submenu-link" 
+                          (click)="sidebarVisible.set(false)">
+                          <span [class]="subItem.icon + ' menu-icon'"></span>
+                          <span class="menu-text">{{ subItem.label }}</span>
+                        </a>
+                      </li>
+                    }
+                  }
+                </ul>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Sidebar Footer -->
+  <ng-template pTemplate="footer">
+    <div class="sidebar-footer">
+      <div class="footer-divider"></div>
+      <ul class="profile-menu">
+        @for (item of profileMenuItems; track item.label) {
+          @if (item.separator) {
+            <li class="menu-separator"></li>
+          } @else {
+            <li class="menu-item">
+              <a class="menu-link profile-link" (click)="handleProfileAction(item)">
+                <span [class]="item.icon + ' menu-icon'"></span>
+                <span class="menu-text">{{ item.label }}</span>
+              </a>
+            </li>
+          }
+        }
+      </ul>
+    </div>
+  </ng-template>
+</p-sidebar>

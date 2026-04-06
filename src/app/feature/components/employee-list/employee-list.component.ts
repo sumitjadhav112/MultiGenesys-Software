@@ -37,6 +37,7 @@ import { EmployeeService } from '../../../core/services/employee.service';
   styleUrls: ['./employee-list.component.css']
 })
 export class EmployeeListComponent implements OnInit {
+
   employeeList: Employee[] = [];
   countries: string[] = [];
   isLoading = true;
@@ -44,6 +45,7 @@ export class EmployeeListComponent implements OnInit {
   isEditMode = false;
   selectedEmployee: Employee | null = null;
   searchValue = '';
+  value = 10;
   
   employeeForm: FormGroup;
 

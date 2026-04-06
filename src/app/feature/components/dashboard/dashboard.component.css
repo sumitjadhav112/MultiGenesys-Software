@@ -1,0 +1,33 @@
+.dashboard-container {
+  padding: 2rem;
+  background: #f6f9fc;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat-content h2 {
+  font-size: 2rem;
+  margin: 0;
+  color: #333;
+}
+
+.stat-content p {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+.stat-primary { background: #e3f2fd; color: #1976d2; }
+.stat-success { background: #e8f5e9; color: #2e7d32; }
+.stat-warning { background: #fff8e1; color: #f9a825; }
+.stat-info { background: #e1f5fe; color: #0288d1; }

@@ -21,7 +21,13 @@
     "@ngrx/effects": "^19.2.1",
     "@ngrx/entity": "^19.2.1",
     "@ngrx/store": "^19.2.1",
+    "@primeng/themes": "^20.3.0",
+    "@primeuix/themes": "^1.2.5",
+    "countup.js": "^2.9.0",
     "ng-zorro-antd": "^19.3.1",
+    "ngx-countup": "^13.2.0",
+    "primeicons": "^7.0.0",
+    "primeng": "^19.1.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
