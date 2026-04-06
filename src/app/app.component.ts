@@ -34,10 +34,7 @@ export class AppComponent {
    visible: boolean = false;
 
     showDialog() {
-        // #region agent log
-        fetch('http://127.0.0.1:7785/ingest/76cd5e0c-b1ea-4f90-a8dc-ea4f95aa013a',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'431a1a'},body:JSON.stringify({sessionId:'431a1a',runId:'initial',hypothesisId:'H1',location:'app.component.ts:showDialog',message:'showDialog invoked',data:{visibleBefore:this.visible},timestamp:Date.now()})}).catch(()=>{});
-        // #endregion
-        this.visible = false;
+        this.visible = true;
     }
 
     constructor(private messageService: MessageService) {}
